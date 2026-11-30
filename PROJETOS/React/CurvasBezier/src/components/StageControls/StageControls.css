@@ -1,0 +1,220 @@
+/* =========================================================
+   CONTROLES DO PALCO
+   ========================================================= */
+
+.stage-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  margin-top: 1rem;
+}
+
+.stage-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.control-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+
+  padding: 0.55rem 1rem;
+
+  color: #334155;
+
+  font-size: 0.85rem;
+  font-weight: 500;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: 999px;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.control-button svg {
+  width: 18px;
+  height: 18px;
+
+  color: var(--brand);
+}
+
+.control-button:hover {
+  border-color: var(--brand-soft);
+}
+
+.control-button.is-primary,
+.control-button.is-on {
+  color: #ffffff;
+
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.control-button.is-primary:hover {
+  background: var(--brand-deep);
+}
+
+.control-button.is-primary svg,
+.control-button.is-on svg {
+  color: #ffffff;
+}
+
+.control-button.is-recording {
+  color: var(--error-text);
+
+  background: var(--error-background);
+  border-color: var(--error-border);
+
+  cursor: default;
+}
+
+.control-button.is-recording svg {
+  color: var(--error-text);
+}
+
+.control-button:focus-visible,
+.control-segmented button:focus-visible,
+.control-check input:focus-visible,
+.control-range input:focus-visible {
+  outline: 3px solid var(--brand-soft);
+  outline-offset: 2px;
+}
+
+/* ----- Caixa "Remover fundo" ----- */
+
+.control-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+
+  color: #334155;
+
+  font-size: 0.85rem;
+
+  cursor: pointer;
+}
+
+.control-check input {
+  width: 16px;
+  height: 16px;
+
+  accent-color: var(--brand);
+}
+
+.stage-controls-file {
+  flex: 1 1 140px;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  color: var(--muted);
+
+  font-size: 0.8rem;
+
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ----- Velocidade ----- */
+
+.control-range {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  padding: 0 0.4rem;
+
+  color: #334155;
+
+  font-size: 0.85rem;
+}
+
+.control-range span {
+  min-width: 6.6rem;
+}
+
+.control-range input {
+  width: 110px;
+
+  accent-color: var(--brand);
+}
+
+/* ----- Fundo do palco ----- */
+
+.control-segmented {
+  display: inline-flex;
+
+  padding: 3px;
+
+  background: var(--surface-muted);
+
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.control-segmented button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+
+  padding: 0.4rem 0.75rem;
+
+  color: #475569;
+
+  font-size: 0.8rem;
+  font-weight: 500;
+
+  background: transparent;
+
+  border: 0;
+  border-radius: 999px;
+
+  cursor: pointer;
+}
+
+.control-segmented button.is-active {
+  color: var(--brand-deep);
+
+  background: var(--surface);
+
+  box-shadow: 0 1px 3px rgba(0, 51, 79, 0.18);
+}
+
+.control-swatch {
+  width: 10px;
+  height: 10px;
+
+  border: 1px solid rgba(0, 51, 79, 0.25);
+  border-radius: 50%;
+}
+
+@media (max-width: 700px) {
+  .stage-controls-file {
+    flex-basis: 100%;
+
+    text-align: left;
+  }
+
+  .control-range {
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control-button {
+    transition: none;
+  }
+}

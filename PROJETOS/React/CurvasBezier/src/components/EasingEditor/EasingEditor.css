@@ -1,0 +1,210 @@
+/* =========================================================
+   EDITOR DE EASING
+   ========================================================= */
+
+.easing-editor h2,
+.effect-details h2 {
+  color: var(--brand);
+
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.easing-hint {
+  margin-top: 0.5rem;
+
+  color: var(--muted);
+
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.easing-hint strong {
+  color: var(--brand-deep);
+}
+
+.easing-graph {
+  display: block;
+
+  width: 100%;
+  max-width: 340px;
+  margin: 1rem auto 0;
+
+  touch-action: none;
+  user-select: none;
+}
+
+.easing-box {
+  fill: var(--surface-muted);
+  stroke: var(--border);
+}
+
+.easing-linear {
+  stroke: #cbd5e1;
+  stroke-dasharray: 3 5;
+}
+
+.easing-axis {
+  fill: var(--muted);
+
+  font-size: 10px;
+}
+
+.easing-handle {
+  stroke: var(--brand-soft);
+  stroke-width: 1.5;
+}
+
+.easing-curve {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.easing-anchor {
+  fill: var(--brand-deep);
+}
+
+.easing-point {
+  fill: #ffffff;
+  stroke: var(--brand);
+  stroke-width: 3;
+
+  cursor: grab;
+
+  transition: r 0.15s ease;
+}
+
+.easing-point:hover,
+.easing-point:focus-visible {
+  r: 11;
+}
+
+.easing-point:focus-visible {
+  outline: none;
+  stroke: var(--brand-deep);
+  stroke-width: 4;
+}
+
+.easing-graph.is-dragging .easing-point {
+  cursor: grabbing;
+}
+
+.easing-label {
+  fill: var(--brand-deep);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  pointer-events: none;
+}
+
+/* ----- Botões de preset ----- */
+
+.easing-presets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+
+  margin-top: 0.75rem;
+}
+
+.easing-presets button {
+  padding: 0.35rem 0.7rem;
+
+  color: #334155;
+
+  font-family: "Consolas", "SFMono-Regular", "Menlo", monospace;
+  font-size: 0.78rem;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+.easing-presets button:hover {
+  border-color: var(--brand-soft);
+}
+
+.easing-presets button.is-active {
+  color: #ffffff;
+
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.easing-presets button:focus-visible {
+  outline: 3px solid var(--brand-soft);
+  outline-offset: 2px;
+}
+
+/* ----- Corrida linear × sua curva ----- */
+
+.easing-race {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  margin: 1.25rem 0 1rem;
+}
+
+.easing-lane {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  align-items: center;
+  gap: 0.75rem;
+
+  color: var(--muted);
+
+  font-size: 0.8rem;
+}
+
+.easing-track {
+  position: relative;
+
+  height: 18px;
+
+  background: var(--surface-muted);
+
+  border-radius: 999px;
+}
+
+.easing-track i {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+
+  width: 14px;
+  height: 14px;
+
+  background: var(--brand);
+
+  border-radius: 50%;
+
+  animation: easing-race 1.8s infinite alternate;
+  animation-play-state: var(--race-state, running);
+}
+
+.easing-lane:first-child .easing-track i {
+  background: #94a3b8;
+}
+
+@keyframes easing-race {
+  from {
+    left: 2px;
+  }
+  to {
+    left: calc(100% - 16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .easing-point {
+    transition: none;
+  }
+}

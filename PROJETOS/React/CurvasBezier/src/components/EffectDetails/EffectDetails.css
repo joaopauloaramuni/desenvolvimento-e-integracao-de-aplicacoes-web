@@ -1,0 +1,62 @@
+/* =========================================================
+   DETALHES DO EFEITO
+   ========================================================= */
+
+.effect-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.effect-details p {
+  color: #475569;
+
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.effect-details h3 {
+  margin-top: 0.5rem;
+
+  color: var(--brand-deep);
+
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.effect-details .code-block {
+  margin-top: 0.4rem;
+}
+
+.effect-formula {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  margin-top: 0.75rem;
+  padding: 1rem 1.1rem;
+
+  background: var(--surface-muted);
+
+  border-left: 3px solid var(--brand);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.effect-formula h3 {
+  margin-top: 0;
+}
+
+.effect-formula .effect-formula-math {
+  overflow-x: auto;
+
+  color: var(--brand-deep);
+
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+  font-size: 1rem;
+
+  white-space: nowrap;
+}
+
+.effect-formula strong {
+  color: var(--brand-deep);
+}

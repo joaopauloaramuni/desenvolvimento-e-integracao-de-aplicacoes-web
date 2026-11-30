@@ -1,0 +1,83 @@
+/* =========================================================
+   PALCO DA ANIMAÇÃO
+   ========================================================= */
+
+.logo-stage {
+  position: relative;
+
+  width: 100%;
+  margin-top: 1.75rem;
+
+  overflow: hidden;
+
+  background: var(--brand-deep);
+
+  border-radius: var(--radius);
+
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 51, 79, 0.12),
+    0 18px 40px -18px rgba(0, 51, 79, 0.55);
+}
+
+.logo-stage-canvas {
+  display: block;
+
+  width: 100%;
+  min-height: 300px;
+
+  touch-action: none; /* o dedo empurra as partículas sem rolar a página */
+}
+
+/* Contorno tracejado enquanto uma imagem é arrastada por cima */
+.logo-stage.is-dragging {
+  outline: 3px dashed var(--brand-soft);
+  outline-offset: 4px;
+}
+
+.logo-stage-overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+
+  color: #ffffff;
+
+  font-size: 1rem;
+  font-weight: 600;
+
+  background: rgba(0, 51, 79, 0.82);
+
+  pointer-events: none;
+}
+
+.logo-stage-overlay svg {
+  width: 48px;
+  height: 48px;
+}
+
+.logo-stage-spinner {
+  width: 36px;
+  height: 36px;
+
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+
+  animation: logo-stage-spin 0.8s linear infinite;
+}
+
+@keyframes logo-stage-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-stage-spinner {
+    animation-duration: 2.4s;
+  }
+}
