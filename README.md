@@ -590,6 +590,11 @@ O **Design System** é um conjunto de padrões, regras e componentes reutilizáv
 | <img src="https://joaopauloaramuni.github.io/image/PUC-foto-10.jpg" width="400px"> | <img src="https://joaopauloaramuni.github.io/image/PUC-foto-14.png" width="400px"> | 
 | *Foto 15: Novo Jardim da PUC Minas* | *Foto 16: Fundo PUC Coreu Capela - Canvas* |
 
+| **Opção 21** |
+| :---: |
+| <img src="https://joaopauloaramuni.github.io/image/PUC-foto-15.jpg" width="400px"> |
+| *Foto 17: Campus Coração Eucarístico - Frente* |
+
 ##### 🧩 Exemplo de uso da imagem em um sistema:
 
 | **Exemplo 1 de Tela de Login** |
